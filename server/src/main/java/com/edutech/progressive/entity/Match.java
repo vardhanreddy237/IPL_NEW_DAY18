@@ -14,19 +14,19 @@ public class Match {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "match_id")
-    private int matchId;
+    private Integer matchId;
 
     @Column(name = "first_team_id")
-    private int firstTeamId;
+    private Integer firstTeamId;
 
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne(cascade = CascadeType.MERGE,fetch = FetchType.LAZY)
     @JoinColumn(name = "first_team_id", referencedColumnName = "team_id", insertable = false, updatable = false)
     private Team firstTeam;
 
     @Column(name = "second_team_id")
-    private int secondTeamId;
+    private Integer secondTeamId;
 
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne(cascade = CascadeType.MERGE,fetch = FetchType.LAZY)
     @JoinColumn(name = "second_team_id", referencedColumnName = "team_id", insertable = false, updatable = false)
     private Team secondTeam;
 
@@ -44,9 +44,9 @@ public class Match {
     private String status;
 
     @Column(name = "winner_team_id")
-    private int winnerTeamId;
+    private Integer winnerTeamId;
 
-    @ManyToOne(cascade = CascadeType.MERGE)
+    @ManyToOne(cascade = CascadeType.MERGE,fetch = FetchType.LAZY)
     @JoinColumn(name = "winner_team_id", referencedColumnName = "team_id", insertable = false, updatable = false)
     private Team winnerTeam;
 
@@ -66,7 +66,7 @@ public class Match {
     }
 
     public int getMatchId() {
-        return matchId;
+        return matchId==null ? 0 :matchId;
     }
 
     public void setMatchId(int matchId) {
@@ -74,7 +74,7 @@ public class Match {
     }
 
     public int getFirstTeamId() {
-        return firstTeamId;
+        return firstTeamId==null ? 0 : firstTeamId;
     }
 
     public void setFirstTeamId(int firstTeamId) {
@@ -90,7 +90,7 @@ public class Match {
     }
 
     public int getSecondTeamId() {
-        return secondTeamId;
+        return secondTeamId== null ? 0 : secondTeamId;
     }
 
     public void setSecondTeamId(int secondTeamId) {
@@ -138,7 +138,7 @@ public class Match {
     }
 
     public int getWinnerTeamId() {
-        return winnerTeamId;
+        return winnerTeamId==null ? 0 :winnerTeamId;
     }
 
     public void setWinnerTeamId(int winnerTeamId) {
